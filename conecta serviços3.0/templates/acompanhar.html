@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='acompanhar.css') }}">
+    <title>Acompanhar Orçamentos - SOS Computadores</title>
+</head>
+<body>
+
+
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="logo">
+            <h1>SOS <span>COMPUTADORES</span></h1>
+        </div>
+        <ul class="menu">
+            <li><a href="{{ url_for('index') }}">Início</a></li>
+            <li><a href="{{ url_for('pagina_servicos') }}">Serviços</a></li>
+            <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
+            <li><a href="{{ url_for('contato') }}">Contato</a></li>
+        </ul>
+        <a href="{{ url_for('orcamento') }}" class="btn">ORÇAMENTO</a>
+    </nav>
+</header>
+
+<main>
+    <div class="acompanhar-container">
+        <h2>🔍 Acompanhe seus orçamentos</h2>
+        <p>Digite o número do WhatsApp usado na solicitação.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <div class="form-group">
+                <label>WhatsApp:</label>
+                <input type="tel" name="whatsapp" placeholder="(11) 99999-9999" required>
+            </div>
+            <button type="submit" class="btn-submit">Ver meus orçamentos</button>
+        </form>
+
+        <p style="margin-top: 1.5rem; text-align: center;">
+            <a href="{{ url_for('orcamento') }}">📝 Solicitar novo orçamento</a>
+        </p>
+    </div>
+</main>
+
+<!-- Botão WhatsApp flutuante (opcional) -->
+<a href="https://wa.me/5511999999999" class="whatsapp-float" target="_blank">💬</a>
+
+</body>
+</html>

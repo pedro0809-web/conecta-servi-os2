@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultar Orçamento - SOS Computadores</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .consulta-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .orcamento-info {
+            background: #f8f9fa;
+            border-left: 4px solid #28a745;
+            padding: 1rem;
+            margin-top: 2rem;
+            border-radius: 8px;
+        }
+        .status-aprovado { color: #28a745; font-weight: bold; }
+        .status-pendente { color: #ffc107; font-weight: bold; }
+        .status-recusado { color: #dc3545; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="logo">
+                <h1>SOS</h1>
+                <span>COMPUTADORES</span>
+            </div>
+            <ul class="menu">
+                <li><a href="{{ url_for('index') }}">Início</a></li>
+                <li><a href="{{ url_for('pagina_servicos') }}">Serviços</a></li>
+                <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
+                <li><a href="{{ url_for('contato') }}">Contato</a></li>
+            </ul>
+            <a href="{{ url_for('orcamento') }}" class="btn-orcamento">Orçamento</a>
+        </nav>
+    </header>
+
+    <main class="container-orcamento">
+        <div class="consulta-container">
+            <h1>🔍 Consultar Resposta do Orçamento</h1>
+            <p>Informe o <strong>número do seu orçamento</strong> (ID) que foi enviado para você.</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+                <div class="form-group">
+                    <label>ID do Orçamento:</label>
+                    <input type="number" name="id" placeholder="Ex: 5" required>
+                </div>
+                <button type="submit" class="btn-submit">Consultar</button>
+            </form>
+
+            {% if orcamento %}
+            <div class="orcamento-info">
+                <h2>📋 Orçamento #{{ orcamento.id }}</h2>
+                <p><strong>Cliente:</strong> {{ orcamento.nome_cliente }}</p>
+                <p><strong>Serviço:</strong> {{ orcamento.servico_nome or 'Não informado' }}</p>
+                <p><strong>Data da solicitação:</strong> {{ orcamento.data_solicitacao[:10] }}</p>
+                <p><strong>Status:</strong> 
+                    <span class="status-{{ orcamento.status }}">{{ orcamento.status|upper }}</span>
+                </p>
+                {% if orcamento.valor_estimado %}
+                    <p><strong>💰 Valor estimado:</strong> R$ {{ "%.2f"|format(orcamento.valor_estimado) }}</p>
+                {% endif %}
+                {% if orcamento.observacoes %}
+                    <p><strong>📝 Resposta / Observações:</strong><br>{{ orcamento.observacoes }}</p>
+                {% endif %}
+                {% if orcamento.status == 'pendente' %}
+                    <p>⏳ Seu orçamento ainda está sendo analisado. Em breve retornaremos.</p>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </main>
+</body>
+</html>

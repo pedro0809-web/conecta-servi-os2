@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="SOS Computadores - Manutenção e suporte técnico especializado. Atendimento rápido, preço justo e garantia de qualidade.">
+    <meta name="keywords" content="manutenção de computadores, suporte técnico, formatação, redes, remoção de vírus, upgrade">
+    <meta name="author" content="SOS Computadores">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>SOS Computadores | Manutenção e Suporte Técnico</title>
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="SOS Computadores Logo">
+            <h1>SOS <span>COMPUTADORES</span></h1>
+        </div>
+
+        <ul class="menu">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+
+        <a href="{{ url_for('orcamento') }}" class="btn btn-primary">
+            <i class="fas fa-calculator"></i> ORÇAMENTO
+        </a>
+        <a href="{{ url_for('admin_login') }}" class="btn btn-primary">
+            <i class="fas fa-user-lock"></i> ÁREA ADMIN
+        </a>
+
+        <div class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <!-- HERO SECTION -->
+    <section id="inicio" class="hero fade">
+        <div class="hero-content">
+            <h1>SOS</h1>
+            <h2>COMPUTADORES</h2>
+            <p>Manutenção e suporte técnico especializado. Soluções rápidas para o seu equipamento.</p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('orcamento') }}" class="btn btn-whatsapp">
+                    Solicitar Orçamento
+                </a>
+                <a href="#servicos" class="btn btn-outline-light">Nossos Serviços</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVIÇOS (via banco de dados) -->
+    <section id="servicos" class="servicos fade">
+        <div class="container">
+            <h2>NOSSOS <span>SERVIÇOS</span></h2>
+            <p class="section-subtitle">Soluções completas para o seu computador</p>
+
+            <div class="cards-grid">
+                {% for servico in servicos %}
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3>{{ servico.nome }}</h3>
+                    <p>{{ servico.descricao }}</p>
+                    <div class="card-footer">
+                        <span class="price">R$ {{ "%.2f"|format(servico.preco_base) }}</span>
+                        <a href="{{ url_for('orcamento') }}" class="btn-link">Solicitar <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="diferenciais fade">
+        <div class="container">
+            <h2>POR QUE <span>NOS ESCOLHER?</span></h2>
+            <div class="cards-grid">
+                <div class="card diff-card">
+                    <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Atendimento Rápido</h3>
+                    <p>Diagnóstico em até 2 horas e soluções ágeis para não parar seu negócio.</p>
+                </div>
+                <div class="card diff-card">
+                    <div class="card-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                    <h3>Preço Justo</h3>
+                    <p>Transparência total nos orçamentos, sem taxas escondidas.</p>
+                </div>
+                <div class="card diff-card">
+                    <div class="card-icon"><i class="fas fa-headset"></i></div>
+                    <h3>Suporte Completo</h3>
+                    <p>Atendimento remoto e presencial, com garantia de todos os serviços.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="sobre fade">
+        <div class="container sobre-grid">
+            <div class="sobre-content">
+                <h2>SOBRE <span>A SOS COMPUTADORES</span></h2>
+                <p>Há mais de 10 anos no mercado, somos referência em manutenção de computadores e suporte técnico na região. Nossa missão é oferecer soluções tecnológicas de qualidade com agilidade, segurança e os melhores preços.</p>
+                <p>Contamos com uma equipe altamente qualificada e equipamentos de última geração para diagnosticar e reparar qualquer tipo de problema, desde simples travamentos até recuperação de dados complexa.</p>
+                <div class="sobre-stats">
+                    <div><i class="fas fa-trophy"></i> +10 anos</div>
+                    <div><i class="fas fa-users"></i> +500 clientes</div>
+                    <div><i class="fas fa-certificate"></i> Garantia total</div>
+                </div>
+            </div>
+            <div class="sobre-image">
+                <img src="{{ url_for('static', filename='img/logo2.png') }}" alt="SOS Computadores Logo">
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="contato fade">
+        <div class="container">
+            <h2>FALE <span>CONOSCO</span></h2>
+            <div class="contato-grid">
+                <div class="info-contato">
+                    <div class="contato-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <strong>WhatsApp</strong>
+                            <p>(31) 99999-9999</p>
+                        </div>
+                    </div>
+                    <div class="contato-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>E-mail</strong>
+                            <p>soscomputadores@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contato-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Endereço</strong>
+                            <p>Av. Liége, 213 - Venda Nova, Belo Horizonte - MG</p>
+                        </div>
+                    </div>
+                    <div class="contato-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Horário de Atendimento</strong>
+                            <p>Segunda a Sexta: 9h às 19h | Sábado: 9h às 14h</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mapa">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3753.905427828833!2d-43.97412382385926!3d-19.801606734324995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa68fba1a5cad8f%3A0xaee343fb9ee85eaa!2sSenac%20em%20Venda%20Nova!5e0!3m2!1spt-BR!2sbr!4v1778111925374!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+            <div class="cta-buttons">
+                <a href="{{ url_for('orcamento') }}" class="btn btn-primary">
+                    <i class="fas fa-file-invoice-dollar"></i> Solicitar Orçamento
+                </a>
+                <a href="{{ url_for('acompanhar') }}" class="btn btn-outline">
+                    <i class="fas fa-search"></i> Acompanhar Orçamento
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-grid">
+        <div class="footer-logo">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo">
+            <h3>SOS COMPUTADORES</h3>
+            <p>Tecnologia que resolve</p>
+        </div>
+        <div class="footer-links">
+            <h4>Links Rápidos</h4>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 SOS Computadores - Todos os direitos reservados.</p>
+    </div>
+</footer>
+
+<!-- BOTÃO WHATSAPP FLOAT -->
+<a href="https://wa.me/5511999999999" class="whatsapp-float" target="_blank" rel="noopener">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- SCRIPT PARA MENU MOBILE E ANIMAÇÕES -->
+<script>
+    // Mobile menu toggle
+    const mobileBtn = document.querySelector('.mobile-menu-btn');
+    const menu = document.querySelector('.menu');
+    if (mobileBtn) {
+        mobileBtn.addEventListener('click', () => {
+            menu.classList.toggle('active');
+        });
+    }
+
+    // Scroll suave
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                // Fecha menu mobile após clique
+                if (menu.classList.contains('active')) {
+                    menu.classList.remove('active');
+                }
+            }
+        });
+    });
+
+    // Animação fade
+    const fadeElements = document.querySelectorAll('.fade');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+            }
+        });
+    }, { threshold: 0.1 });
+    fadeElements.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,237 @@
+/* RESET E BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #050505;
+    color: #fff;
+    line-height: 1.6;
+}
+
+/* NAVBAR (igual ao restante do site) */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 80px;
+    background: #000;
+    border-bottom: 1px solid #111;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 40px;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #ff1a1a;
+}
+
+.menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.menu a {
+    color: #ccc;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #ff1a1a;
+}
+
+.btn {
+    background: linear-gradient(45deg, #ff0000, #cc0000);
+    padding: 10px 20px;
+    border-radius: 6px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 0 15px rgba(255,0,0,0.4);
+    transition: transform 0.2s;
+    display: inline-block;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(255,0,0,0.6);
+}
+
+/* CONTAINER PRINCIPAL */
+.acompanhar-container {
+    max-width: 500px;
+    margin: 4rem auto;
+    background: #0d0d0d;
+    border: 1px solid #1a1a1a;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    transition: 0.3s;
+}
+
+.acompanhar-container:hover {
+    border-color: #ff1a1a;
+    box-shadow: 0 0 30px rgba(255,0,0,0.2);
+}
+
+.acompanhar-container h2 {
+    color: #ff1a1a;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.acompanhar-container p {
+    color: #aaa;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* FORMULÁRIO */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #ddd;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    color: #fff;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #ff1a1a;
+    box-shadow: 0 0 8px rgba(255,0,0,0.3);
+}
+
+/* BOTÃO */
+.btn-submit {
+    background: linear-gradient(45deg, #ff0000, #cc0000);
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(255,0,0,0.4);
+    margin-top: 1rem;
+}
+
+.btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(255,0,0,0.6);
+}
+
+/* LINKS */
+.acompanhar-container a {
+    color: #ff1a1a;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.acompanhar-container a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* ALERTAS (FLASH MESSAGES) */
+.alert {
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.alert-success {
+    background: #0e2a1f;
+    border-left: 4px solid #2ecc71;
+    color: #2ecc71;
+}
+
+.alert-error {
+    background: #2a0e0e;
+    border-left: 4px solid #ff1a1a;
+    color: #ff6b6b;
+}
+
+.alert-warning {
+    background: #2a210e;
+    border-left: 4px solid #f39c12;
+    color: #f1c40f;
+}
+
+/* WHATSAPP FLOAT */
+.whatsapp-float {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #25d366;
+    padding: 16px;
+    border-radius: 50%;
+    font-size: 22px;
+    color: white;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    transition: 0.2s;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.05);
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 15px 20px;
+        flex-direction: column;
+        text-align: center;
+    }
+    .menu {
+        justify-content: center;
+    }
+    .acompanhar-container {
+        margin: 2rem 20px;
+        padding: 1.5rem;
+    }
+}

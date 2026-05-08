@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_orcamento.css') }}">
+    <title>Detalhe do Orçamento - SOS Computadores</title>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Detalhe do Orçamento #{{ orcamento.id }}</h1>
+        
+        <div class="info">
+            <p><strong>👤 Cliente:</strong> {{ orcamento.nome_cliente }}</p>
+            <p><strong>📱 WhatsApp:</strong> {{ orcamento.whatsapp }}</p>
+            <p><strong>🔧 Serviço:</strong> {{ orcamento.servico_nome or 'Não informado' }} - R$ {{ "%.2f"|format(orcamento.preco_base or 0) }}</p>
+            <p><strong>📅 Data da solicitação:</strong> {{ orcamento.data_solicitacao }}</p>
+            <p><strong>📝 Descrição do problema:</strong></p>
+            <p style="background: #0a0a0a; padding: 10px; border-radius: 5px; margin-top: 5px;">
+                {{ orcamento.descricao_problema }}
+            </p>
+            {% if orcamento.observacoes %}
+            <p><strong>💬 Observações anteriores:</strong></p>
+            <p style="background: #0a0a0a; padding: 10px; border-radius: 5px; margin-top: 5px;">
+                {{ orcamento.observacoes }}
+            </p>
+            {% endif %}
+        </div>
+
+        <form method="POST" action="{{ url_for('admin_responder', id=orcamento.id) }}">
+            <label>💰 Valor estimado (R$):</label>
+            <input type="number" step="0.01" name="valor_estimado" value="{{ orcamento.valor_estimado or '' }}" placeholder="Ex: 150.00" required>
+
+            <label>📊 Status:</label>
+            <select name="status">
+                <option value="pendente" {% if orcamento.status == 'pendente' %}selected{% endif %}>⏳ Pendente</option>
+                <option value="aprovado" {% if orcamento.status == 'aprovado' %}selected{% endif %}>✅ Aprovado</option>
+                <option value="recusado" {% if orcamento.status == 'recusado' %}selected{% endif %}>❌ Recusado</option>
+            </select>
+
+            <label>💬 Observações/Resposta:</label>
+            <textarea name="observacoes" rows="5" placeholder="Digite aqui sua resposta para o cliente...">{{ orcamento.observacoes or '' }}</textarea>
+
+            <button type="submit">💾 Salvar Resposta</button>
+        </form>
+        
+        <a href="{{ url_for('admin_dashboard') }}" class="btn-voltar">← Voltar ao Painel</a>
+    </div>
+</body>
+</html>

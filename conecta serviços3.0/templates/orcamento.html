@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='orcamento.css') }}">
+    <title>Solicitar Orçamento - SOS Computadores</title>
+</head>
+<body>
+
+<!-- NAVBAR (igual à página inicial) -->
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="logo">
+            <h1>SOS <span>COMPUTADORES</span></h1>
+        </div>
+        <ul class="menu">
+            <li><a href="{{ url_for('index') }}">Início</a></li>
+            <li><a href="{{ url_for('pagina_servicos') }}">Serviços</a></li>
+            <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
+            <li><a href="{{ url_for('contato') }}">Contato</a></li>
+        </ul>
+        <a href="{{ url_for('orcamento') }}" class="btn">ORÇAMENTO</a>
+    </nav>
+</header>
+
+<main class="container-orcamento">
+    <a href="{{ url_for('index') }}">← Voltar para o início</a>
+
+    <div class="form-box">
+        <h1>Solicitar Orçamento</h1>
+        <p>Preencha os dados abaixo e retornaremos com o valor estimado.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <p style="margin-top: -10px; margin-bottom: 20px;">
+            🔎 <a href="{{ url_for('acompanhar') }}" style="color: #ff1a1a; text-decoration: underline;">Já solicitou? Clique aqui para consultar a resposta</a>
+        </p>
+
+        <form action="{{ url_for('enviar_orcamento') }}" method="POST">
+            <div class="form-group">
+                <label>Nome Completo *</label>
+                <input type="text" name="nome" placeholder="Seu nome completo" required>
+            </div>
+
+            <div class="form-group">
+                <label>WhatsApp *</label>
+                <input type="tel" name="whatsapp" placeholder="(11) 99999-9999" required>
+            </div>
+
+            <div class="form-group">
+                <label>Tipo de Serviço *</label>
+                <select name="servico" required>
+                    <option value="">Selecione o serviço</option>
+                    {% for servico in servicos %}
+                    <option value="{{ servico.id }}">
+                        {{ servico.nome }} - R$ {{ "%.2f"|format(servico.preco_base) }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Descrição do Problema *</label>
+                <textarea name="descricao" rows="5" 
+                          placeholder="Descreva detalhadamente o problema..." 
+                          required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Solicitar Orçamento</button>
+        </form>
+    </div>
+</main>
+
+<!-- Botão WhatsApp flutuante (opcional, igual à home) -->
+<a href="https://wa.me/5511999999999" class="whatsapp-float" target="_blank">💬</a>
+
+</body>
+</html>

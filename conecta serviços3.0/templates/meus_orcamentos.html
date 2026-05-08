@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='meus_orcamentos.css') }}">
+    <title>Meus Orçamentos - SOS Computadores</title>
+    <style>
+        .orcamentos-lista {
+            max-width: 1000px;
+            margin: 2rem auto;
+            background: #0d0d0d;
+            border: 1px solid #1a1a1a;
+            border-radius: 20px;
+            padding: 2rem;
+        }
+        .card-orcamento {
+            border-left: 4px solid #ff1a1a;
+            background: #111;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+        .status-pendente { color: #f39c12; font-weight: bold; }
+        .status-aprovado { color: #2ecc71; font-weight: bold; }
+        .status-recusado { color: #e74c3c; font-weight: bold; }
+        .alert-warning { background: #2a210e; border-left: 4px solid #f39c12; color: #f1c40f; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="logo">
+                <h1>SOS <span>COMPUTADORES</span></h1>
+            </div>
+            <ul class="menu">
+                <li><a href="{{ url_for('index') }}">Início</a></li>
+                <li><a href="{{ url_for('pagina_servicos') }}">Serviços</a></li>
+                <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
+                <li><a href="{{ url_for('contato') }}">Contato</a></li>
+            </ul>
+            <a href="{{ url_for('orcamento') }}" class="btn">ORÇAMENTO</a>
+        </nav>
+    </header>
+    <main>
+        <div class="orcamentos-lista">
+            <h2>📋 Seus pedidos de orçamento</h2>
+            <p>WhatsApp: <strong>{{ whatsapp }}</strong></p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            {% if orcamentos %}
+                {% for o in orcamentos %}
+                <div class="card-orcamento">
+                    <p><strong>#{{ o.id }}</strong> - {{ o.data_solicitacao[:10] }}</p>
+                    <p><strong>Serviço:</strong> {{ o.servico_nome or 'Não informado' }}</p>
+                    <p><strong>Status:</strong> <span class="status-{{ o.status }}">{{ o.status|upper }}</span></p>
+                    {% if o.valor_estimado %}
+                        <p><strong>💰 Valor estimado:</strong> R$ {{ "%.2f"|format(o.valor_estimado) }}</p>
+                    {% endif %}
+                    {% if o.observacoes %}
+                        <p><strong>📝 Resposta:</strong> {{ o.observacoes }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>Nenhum orçamento encontrado para este número.</p>
+            {% endif %}
+
+            <p>
+                <a href="{{ url_for('acompanhar') }}">← Usar outro número</a> |
+                <a href="{{ url_for('orcamento') }}">📝 Novo orçamento</a>
+            </p>
+        </div>
+    </main>
+    <a href="https://wa.me/5511999999999" class="whatsapp-float" target="_blank">💬</a>
+</body>
+</html>

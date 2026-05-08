@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_dashboard.css') }}">
+    <title>Dashboard Admin - SOS Computadores</title>
+</head>
+<body>
+
+<!-- HEADER ADMIN -->
+<div class="header">
+    <h1>💻 Painel Administrativo - SOS Computadores</h1>
+    <a href="{{ url_for('admin_logout') }}" class="logout">🚪 Sair</a>
+</div>
+
+<!-- CARDS ESTATÍSTICAS -->
+<div class="stats">
+    <div class="stat-card">
+        <h3>{{ total }}</h3>
+        <p>Total de Orçamentos</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ pendentes }}</h3>
+        <p>Pendentes</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ respondidos }}</h3>
+        <p>Respondidos</p>
+    </div>
+</div>
+
+<!-- TABELA DE ORÇAMENTOS -->
+<div class="container">
+    <h2>📋 Solicitações de Orçamento</h2>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>WhatsApp</th>
+                    <th>Serviço</th>
+                    <th>Data</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for orc in orcamentos %}
+                <tr>
+                    <td><strong>#{{ orc.id }}</strong></td>
+                    <td>{{ orc.nome_cliente }}</td>
+                    <td>{{ orc.whatsapp }}</td>
+                    <td>{{ orc.servico_nome or 'Não informado' }}</td>
+                    <td>{{ orc.data_solicitacao[:10] }}</td>
+                    <td>
+                        <span class="status-{{ orc.status }}">
+                            {{ orc.status|capitalize }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="{{ url_for('admin_orcamento_detalhe', id=orc.id) }}" class="btn-ver">
+                            👁️ Ver/Responder
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
